@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: #f2f4f3;
+  color: #1d2b2e;
+}
+
+:focus-visible {
+  outline: 2px solid #e8a317;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-lagoon text-white hover:bg-lagoon-dark;
+  }
+  .btn-accent {
+    @apply bg-saffron text-ink hover:brightness-95;
+  }
+  .btn-ghost {
+    @apply border border-line bg-white text-ink hover:bg-lagoon-soft;
+  }
+  .input {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm text-ink placeholder:text-mute;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-ink;
+  }
+}
