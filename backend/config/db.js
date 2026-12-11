@@ -1,11 +1,18 @@
 const mongoose = require('mongoose');
 
-module.exports = async function connectDB() {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
-    console.log('MongoDB connected');
-  } catch (err) {
-    console.error('MongoDB connection failed:', err.message);
-    process.exit(1);
+let pending = null;
+
+// Safe to call many times: connects once and reuses the connection.
+module.exports = function connectDB() {
+  if (mongoose.connection.readyState === 1) return Promise.resolve();
+  if (!pending) {
+    pending = mongoose
+      .connect(process.env.MONGO_URI)
+      .then(() => console.log('MongoDB connected'))
+      .catch((err) => {
+        pending = null;
+        throw err;
+      });
   }
+  return pending;
 };
