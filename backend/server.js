@@ -12,7 +12,14 @@ const connectDB = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:3000' }));
+const allowed = [
+  process.env.CLIENT_URL,
+  'https://ecommerce-store-orcin-two.vercel.app',
+  'http://localhost:3000',
+]
+  .filter(Boolean)
+  .map((u) => u.replace(/\/$/, ''));
+app.use(cors({ origin: allowed }));
 app.use(express.json());
 app.use(morgan('dev'));
 
