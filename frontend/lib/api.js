@@ -1,4 +1,8 @@
-const BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const BASE =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (typeof window !== 'undefined' && window.location.hostname !== 'localhost'
+    ? 'https://ecommerce-store-p1p8.vercel.app/api'
+    : 'http://localhost:5000/api');
 
 export async function api(path, { method = 'GET', body, token } = {}) {
   const res = await fetch(BASE + path, {
